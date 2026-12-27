@@ -1622,11 +1622,16 @@ button.bubble:active { transform: scale(.97); }
     }, 30);
   }
   function copyText(text) {
-    // 이 화면에서는 브라우저 클립보드 API가 동작하지 않아(Android에는 객체가 없고 iPhone은 거부)
-    // 탭 제스처가 살아 있을 때 선택 + execCommand 복사로 바로 처리한다.
-    // 초안은 언제든 길게 눌러 선택해 복사할 수 있는 일반 텍스트로도 남아 있다.
-    var ok = fallbackCopy(text);
-    return Promise.resolve(ok);
+    // HTTPS(웹/PWA)에서는 최신 클립보드 API를 먼저 쓰고,
+    // 그게 없거나 막혀 있으면 탭 제스처가 살아 있을 때 선택 + execCommand 복사로 처리한다.
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
+          return fallbackCopy(text);
+        });
+      }
+    } catch (e) {}
+    return Promise.resolve(fallbackCopy(text));
   }
   function fallbackCopy(text) {
     try {
