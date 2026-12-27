@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "주원·하윤 독서록 & 학습 기록장",
+  "short_name": "주원·하윤 독서록",
+  "description": "주원·하윤의 독서록과 학습 기록을 한곳에 — 오늘 읽은 양, 문학/비문학 비율, 대화형 독서록 도우미, 추천 도서, 칭찬 별 보드",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#0F7F6B",
+  "background_color": "#F2F8F7",
+  "categories": ["education", "books", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
